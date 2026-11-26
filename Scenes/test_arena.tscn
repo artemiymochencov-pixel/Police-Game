@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bvxpd6y1dbulu"]
+
+[ext_resource type="PackedScene" uid="uid://buvweb6od5ywl" path="res://Scenes/base_character_body.tscn" id="1_dxabs"]
+[ext_resource type="Texture2D" uid="uid://bhdbmxb4278q4" path="res://icon.svg" id="2_34on7"]
+[ext_resource type="Script" uid="uid://bcgw58mieyv7q" path="res://Placeholders/label.gd" id="2_mjg4v"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mjg4v"]
+font_size = 12
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_34on7"]
+
+[node name="TestArena" type="Node2D" unique_id=1019272109]
+
+[node name="BaseCharacterBody" parent="." unique_id=95415616 instance=ExtResource("1_dxabs")]
+z_index = 1
+position = Vector2(5, 5)
+
+[node name="Camera2D" type="Camera2D" parent="BaseCharacterBody" unique_id=678328033]
+zoom = Vector2(1.5, 1.5)
+
+[node name="Label" type="Label" parent="BaseCharacterBody/Camera2D" unique_id=1556463056]
+offset_left = -211.0
+offset_top = -118.0
+offset_right = -181.0
+offset_bottom = -95.0
+label_settings = SubResource("LabelSettings_mjg4v")
+script = ExtResource("2_mjg4v")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=630144441]
+position = Vector2(14, -18)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=18736808]
+position = Vector2(-22.5, 51)
+shape = SubResource("WorldBoundaryShape2D_34on7")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=2026615922]
+position = Vector2(8, -56)
+texture = ExtResource("2_34on7")
+
+[node name="Icon2" type="Sprite2D" parent="." unique_id=1377460364]
+position = Vector2(610, -72)
+texture = ExtResource("2_34on7")
+
+[node name="Icon3" type="Sprite2D" parent="." unique_id=1117554468]
+position = Vector2(-542, -80)
+texture = ExtResource("2_34on7")
