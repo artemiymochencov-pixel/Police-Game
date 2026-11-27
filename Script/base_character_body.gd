@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 var last_axis:int
 var dash_duration = 0.15
-#Jump
+#Jump ....This is a vrs test11111
 var jump_impulse: float = 500.0
 var jump_release_multiplier: float = 0.4
 var gravity: float = 1400.0
