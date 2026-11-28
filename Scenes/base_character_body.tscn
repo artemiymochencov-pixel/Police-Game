@@ -21,7 +21,11 @@ texture = ExtResource("2_b6077")
 [node name="StateMachine" type="Node2D" parent="." unique_id=222294090]
 
 [node name="Label" type="Label" parent="." unique_id=587872742]
-offset_left = -20.0
-offset_top = -53.0
-offset_right = 20.0
-offset_bottom = -30.0
+offset_left = -19.0
+offset_top = -126.0
+offset_right = 21.0
+offset_bottom = -103.0
+
+[node name="BoostWindow" type="Timer" parent="." unique_id=1531942740]
+wait_time = 0.5
+one_shot = true
