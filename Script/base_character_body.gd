@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 		is_dashing = true
 		dash_duration = 0.15
 		boost_window.start()
-	if Input.is_action_pressed("p1_down"):
+	if Input.is_action_pressed("p1_down") and is_on_floor():
 		is_sliding = true
 		slide_duration += delta
 		platformer_hitbox.shape.size.y = 12.5
