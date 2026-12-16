@@ -18,13 +18,14 @@ var friction:float = 300
 #Dash
 var is_dashing:bool = false
 @onready var boost_window = $BoostWindow
+var dash_direction:int
 #Slide/crouch
 @onready var platformer_hitbox = $CollisionShape2D
 var slide_duration:float = 0
 var is_sliding:bool = false
 #endregion
 func _physics_process(delta: float) -> void:
-	axis = Input.get_axis("p1_left", "p1_left")
+	axis = Input.get_axis("p1_left", "p1_right")
 	if axis != 0:
 		last_axis = sign(axis)
 	match state:
@@ -36,10 +37,23 @@ func _physics_process(delta: float) -> void:
 func normal(delta:float):
 	handle_jump()
 	apply_gravity(delta)
+	apply_horizontal(delta)
+	
+	if Input.is_action_just_pressed("p1_dash"):
+		dash_direction = last_axis
+		dash_duration = 0.3
+		state = State.DASH
+	if Input.is_action_just_pressed("p1_down") and is_on_floor():
+		state = State.SLIDE
 func slide(delta:float):
 	pass
 func dash(delta:float):
-	pass
+	velocity.x = 560 * dash_direction
+	velocity.y = 0
+	dash_duration -= delta
+	if dash_duration <= 0:
+		state = State.NORMAL
+
 func handle_jump() -> void:
 	if is_on_floor() and Input.is_action_just_pressed("p1_jump"):
 		velocity.y = -jump_impulse
@@ -49,3 +63,9 @@ func apply_gravity(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += gravity * delta
 func apply_horizontal(delta:float):
+	if sign(velocity.x) != sign(axis) and axis != 0:
+		velocity.x = 0
+	if abs(velocity.x) <= max_speed:
+		velocity.x = move_toward(velocity.x, max_speed*axis, 600*delta)
+	elif abs(velocity.x) > max_speed:
+		velocity.x = move_toward(velocity.x, max_speed*axis, 100*delta)
