@@ -25,7 +25,3 @@ offset_left = -19.0
 offset_top = -126.0
 offset_right = 21.0
 offset_bottom = -103.0
-
-[node name="BoostWindow" type="Timer" parent="." unique_id=1531942740]
-wait_time = 0.5
-one_shot = true

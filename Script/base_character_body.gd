@@ -17,7 +17,7 @@ var target_speed:float
 var friction:float = 300
 #Dash
 var is_dashing:bool = false
-@onready var boost_window = $BoostWindow
+var boost_window:float
 var dash_direction:int
 #Slide/crouch
 @onready var platformer_hitbox = $CollisionShape2D
@@ -42,15 +42,34 @@ func normal(delta:float):
 	if Input.is_action_just_pressed("p1_dash"):
 		dash_direction = last_axis
 		dash_duration = 0.3
+		boost_window = 0.2
+		velocity.y = 0
 		state = State.DASH
-	if Input.is_action_just_pressed("p1_down") and is_on_floor():
+	if Input.is_action_pressed("p1_down") and is_on_floor():
+		platformer_hitbox.shape.size.y = 12.5
+		slide_duration = 0
 		state = State.SLIDE
 func slide(delta:float):
-	pass
+	apply_gravity(delta)
+	if Input.is_action_just_released("p1_down"):
+		platformer_hitbox.shape.size.y = 25
+		state = State.NORMAL
+	slide_duration += delta
+	if abs(velocity.x) < 15:
+		velocity.x = 0
+	if abs(velocity.x) >= 15:
+		if slide_duration < 0.75:
+			velocity.x += 5 * axis
+		if slide_duration >= 0.75:
+			velocity.x -= 5 * axis
 func dash(delta:float):
 	velocity.x = 560 * dash_direction
-	velocity.y = 0
+	
 	dash_duration -= delta
+	boost_window -= delta
+	if is_on_floor() and boost_window >= 0 and Input.is_action_just_pressed("p1_jump"):
+		velocity += Vector2(300*axis, -450)
+		state = State.NORMAL
 	if dash_duration <= 0:
 		state = State.NORMAL
 
