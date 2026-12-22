@@ -2,6 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://buvweb6od5ywl" path="res://Scenes/base_character_body.tscn" id="1_2mvbs"]
 [ext_resource type="Script" uid="uid://bcgw58mieyv7q" path="res://Placeholders/label.gd" id="2_tmdyv"]
+[ext_resource type="Script" uid="uid://w3gx61nmbksm" path="res://Script/melee_attack.gd" id="3_p0e4v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tmdyv"]
+size = Vector2(41, 16.5)
 
 [node name="Player1" type="Node2D" unique_id=1986132534]
 
@@ -15,3 +19,15 @@ offset_top = -59.0
 offset_right = 22.0
 offset_bottom = -36.0
 script = ExtResource("2_tmdyv")
+
+[node name="MeleeContainer" type="Node2D" parent="BaseCharacterBody" unique_id=727942877]
+
+[node name="MeleeAttack" type="Area2D" parent="BaseCharacterBody/MeleeContainer" unique_id=1530987732]
+collision_layer = 0
+collision_mask = 12
+monitoring = false
+script = ExtResource("3_p0e4v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BaseCharacterBody/MeleeContainer/MeleeAttack" unique_id=173246511]
+position = Vector2(-28, -15)
+shape = SubResource("RectangleShape2D_tmdyv")

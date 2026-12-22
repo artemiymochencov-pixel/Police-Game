@@ -24,11 +24,14 @@ var dash_direction:int
 @onready var platformer_hitbox = $CollisionShape2D
 var slide_duration:float = 0
 var is_sliding:bool = false
+#Attack
+@onready var Melee = $MeleeContainer
 #endregion
 func _physics_process(delta: float) -> void:
 	axis = Input.get_axis("p1_left", "p1_right")
 	if axis != 0:
 		last_axis = sign(axis)
+		Melee.scale = Vector2(last_axis*-1, 1.0)
 	match state:
 		State.NORMAL: normal(delta)
 		State.SLIDE: slide(delta)
@@ -50,25 +53,29 @@ func normal(delta:float):
 		platformer_hitbox.shape.size.y = 12.5
 		slide_duration = 0
 		state = State.SLIDE
-func slide(delta:float):
+func slide(delta: float) -> void:
 	apply_gravity(delta)
+	
 	if is_on_floor() and Input.is_action_just_pressed("p1_jump"):
 		velocity.y = -jump_impulse
 		platformer_hitbox.shape.size.y = 25
-		velocity += Vector2(15, -20)
+		velocity += Vector2(15 * axis, -20)
 		state = State.NORMAL
 		return
 	if Input.is_action_just_released("p1_down"):
 		platformer_hitbox.shape.size.y = 25
 		state = State.NORMAL
+		return
 	slide_duration += delta
 	if abs(velocity.x) < 15:
 		velocity.x = 0
-	if abs(velocity.x) >= 15:
-		if slide_duration < 0.75:
-			velocity.x += 5 * axis
-		if slide_duration >= 0.75:
-			velocity.x -= 5 * axis
+		return
+	if slide_duration < 0.75:
+		if sign(axis) == sign(velocity.x):
+			velocity.x += 300.0 * axis * delta
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, 300.0 * delta)
+
 func dash(delta:float):
 	velocity.x = 560 * dash_direction
 	

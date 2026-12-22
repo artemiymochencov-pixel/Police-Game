@@ -265,6 +265,8 @@ p1_second_secondary={
 
 2d_physics/layer_1="Static Platforms"
 2d_physics/layer_2="Players"
+2d_physics/layer_3="Platforming elements"
+2d_physics/layer_4="Enemies"
 
 [physics]
 
