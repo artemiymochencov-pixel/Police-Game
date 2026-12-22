@@ -14,7 +14,8 @@ var axis:float
 var start_speed:float = 100
 var max_speed:float = 300
 var target_speed:float
-var friction:float = 300
+var deccel:float = 100
+var accel:float = 600
 #Dash
 var is_dashing:bool = false
 var boost_window:float
@@ -51,6 +52,12 @@ func normal(delta:float):
 		state = State.SLIDE
 func slide(delta:float):
 	apply_gravity(delta)
+	if is_on_floor() and Input.is_action_just_pressed("p1_jump"):
+		velocity.y = -jump_impulse
+		platformer_hitbox.shape.size.y = 25
+		velocity += Vector2(15, -20)
+		state = State.NORMAL
+		return
 	if Input.is_action_just_released("p1_down"):
 		platformer_hitbox.shape.size.y = 25
 		state = State.NORMAL
@@ -84,7 +91,11 @@ func apply_gravity(delta: float) -> void:
 func apply_horizontal(delta:float):
 	if sign(velocity.x) != sign(axis) and axis != 0:
 		velocity.x = 0
+	if not is_on_floor():
+		deccel = 100
+	else:
+		deccel = 400
 	if abs(velocity.x) <= max_speed:
-		velocity.x = move_toward(velocity.x, max_speed*axis, 600*delta)
+		velocity.x = move_toward(velocity.x, max_speed*axis, accel*delta)
 	elif abs(velocity.x) > max_speed:
-		velocity.x = move_toward(velocity.x, max_speed*axis, 100*delta)
+		velocity.x = move_toward(velocity.x, max_speed*axis, deccel*delta)
