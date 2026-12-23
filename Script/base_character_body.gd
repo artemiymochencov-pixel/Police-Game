@@ -1,7 +1,8 @@
+class_name Player
 extends CharacterBody2D
 #region
 #states
-enum State{NORMAL, SLIDE, DASH}
+enum State{NORMAL, SLIDE, DASH, LOCKED}
 var state:State = State.NORMAL
 var last_axis:int = 1
 var dash_duration = 0.0
@@ -36,6 +37,7 @@ func _physics_process(delta: float) -> void:
 		State.NORMAL: normal(delta)
 		State.SLIDE: slide(delta)
 		State.DASH: dash(delta)
+		State.LOCKED: locked()
 	move_and_slide()
 
 func normal(delta:float):
@@ -78,7 +80,6 @@ func slide(delta: float) -> void:
 
 func dash(delta:float):
 	velocity.x = 560 * dash_direction
-	
 	dash_duration -= delta
 	boost_window -= delta
 	if is_on_floor() and boost_window >= 0 and Input.is_action_just_pressed("p1_jump"):
@@ -87,6 +88,19 @@ func dash(delta:float):
 	if dash_duration <= 0:
 		state = State.NORMAL
 
+func locked():
+	velocity = Vector2.ZERO
+	if Input.is_action_just_pressed("p1_dash"):
+		state = State.DASH
+		dash_direction = last_axis
+		dash_duration = 0.3
+		boost_window = 0.2
+		velocity.y = 0
+		return
+	if Input.is_action_just_pressed("p1_jump"):
+		velocity.y -= jump_impulse
+		state = State.NORMAL
+	
 func handle_jump() -> void:
 	if is_on_floor() and Input.is_action_just_pressed("p1_jump"):
 		velocity.y = -jump_impulse

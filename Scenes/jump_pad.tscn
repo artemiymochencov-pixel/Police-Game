@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cptvykqphenkw"]
+
+[ext_resource type="Script" uid="uid://dmtep0mxa0igu" path="res://Script/jump_pad.gd" id="1_3uxp3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6eio6"]
+size = Vector2(181, 22)
+
+[node name="JumpPad" type="StaticBody2D" unique_id=921137271]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_3uxp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1644269344]
+shape = SubResource("RectangleShape2D_6eio6")

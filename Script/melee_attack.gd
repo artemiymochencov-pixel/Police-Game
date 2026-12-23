@@ -14,3 +14,8 @@ func _physics_process(delta: float) -> void:
 		if attack_timer <= 0.0:
 			monitoring = false
 			visible = false
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.principe == 'platforming':
+		body.platforming_action(get_parent().get_parent())

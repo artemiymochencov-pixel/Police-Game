@@ -31,3 +31,5 @@ script = ExtResource("3_p0e4v")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BaseCharacterBody/MeleeContainer/MeleeAttack" unique_id=173246511]
 position = Vector2(-28, -15)
 shape = SubResource("RectangleShape2D_tmdyv")
+
+[connection signal="body_entered" from="BaseCharacterBody/MeleeContainer/MeleeAttack" to="BaseCharacterBody/MeleeContainer/MeleeAttack" method="_on_body_entered"]

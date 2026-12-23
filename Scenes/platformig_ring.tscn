@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://hjfucttdwar6"]
+
+[ext_resource type="Script" uid="uid://cx61rochokd2g" path="res://Script/platformig_ring.gd" id="1_e8tgp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_augei"]
+
+[node name="PlatfortmingRing" type="StaticBody2D" unique_id=1153627683]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_e8tgp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1313891360]
+shape = SubResource("RectangleShape2D_augei")
