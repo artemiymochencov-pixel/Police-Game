@@ -4,8 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://dsk2cl6xgtk0a" path="res://Scenes/player_1.tscn" id="2_mjg4v"]
 [ext_resource type="PackedScene" uid="uid://hjfucttdwar6" path="res://Scenes/platformig_ring.tscn" id="3_mjg4v"]
 [ext_resource type="PackedScene" uid="uid://cptvykqphenkw" path="res://Scenes/jump_pad.tscn" id="4_y11aj"]
+[ext_resource type="Script" uid="uid://c8ysc7e87o81e" path="res://Placeholders/static_body_2d_2.gd" id="5_qimqw"]
+[ext_resource type="PackedScene" uid="uid://ot8kdphg18m5" path="res://Scenes/enemy_health_component.tscn" id="6_dhtwe"]
+[ext_resource type="Script" uid="uid://buqetm1pu8ycj" path="res://Placeholders/label2.gd" id="7_1fft5"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_34on7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hq5rx"]
 
 [node name="TestArena" type="Node2D" unique_id=1019272109]
 
@@ -36,3 +41,22 @@ position = Vector2(160, -54)
 
 [node name="JumpPad" parent="." unique_id=921137271 instance=ExtResource("4_y11aj")]
 position = Vector2(32, 23)
+boost = Vector2(300, -500)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=417301726]
+position = Vector2(229, 12)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("5_qimqw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=861512610]
+shape = SubResource("RectangleShape2D_hq5rx")
+
+[node name="EnemyHealthComponent" parent="StaticBody2D2" unique_id=205119893 instance=ExtResource("6_dhtwe")]
+
+[node name="Label" type="Label" parent="StaticBody2D2" unique_id=1340548675]
+offset_left = -14.0
+offset_top = -33.0
+offset_right = 26.0
+offset_bottom = -10.0
+script = ExtResource("7_1fft5")

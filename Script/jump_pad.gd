@@ -4,5 +4,7 @@ extends StaticBody2D
 var principe := 'platforming'
 
 func platforming_action(player: Player):
-	boost *= Vector2(player.axis, 1)
-	player.velocity += boost
+	@warning_ignore("incompatible_ternary")
+	var dir = player.axis if player.axis != 0 else player.last_axis
+	var final_boost = Vector2(boost.x * dir, boost.y)
+	player.velocity += final_boost

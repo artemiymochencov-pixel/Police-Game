@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ot8kdphg18m5"]
+
+[ext_resource type="Script" uid="uid://wmco3uc1ygev" path="res://Script/enemy_health_component.gd" id="1_2txi4"]
+
+[node name="EnemyHealthComponent" type="Node2D" unique_id=205119893]
+script = ExtResource("1_2txi4")
+
+[node name="BleedTicks" type="Timer" parent="." unique_id=215223455]
+wait_time = 0.1
+
+[node name="BleedDuration" type="Timer" parent="." unique_id=108407619]
+wait_time = 3.0
+
+[connection signal="timeout" from="BleedTicks" to="." method="_on_bleed_ticks_timeout"]
+[connection signal="timeout" from="BleedDuration" to="." method="_on_bleed_duration_timeout"]
