@@ -1,6 +1,7 @@
 class_name Player
 extends CharacterBody2D
 #region
+@export var player_prefix:String
 #states
 enum State{NORMAL, SLIDE, DASH, LOCKED}
 var state:State = State.NORMAL
@@ -29,7 +30,7 @@ var is_sliding:bool = false
 @onready var Melee = $MeleeContainer
 #endregion
 func _physics_process(delta: float) -> void:
-	axis = Input.get_axis("p1_left", "p1_right")
+	axis = Input.get_axis( player_prefix + "left", player_prefix + "right")
 	if axis != 0:
 		last_axis = sign(axis)
 		Melee.scale = Vector2(last_axis*-1, 1.0)
@@ -45,26 +46,26 @@ func normal(delta:float):
 	apply_gravity(delta)
 	apply_horizontal(delta)
 	
-	if Input.is_action_just_pressed("p1_dash"):
+	if Input.is_action_just_pressed(player_prefix + "dash"):
 		dash_direction = last_axis
 		dash_duration = 0.3
 		boost_window = 0.2
 		velocity.y = 0
 		state = State.DASH
-	if Input.is_action_pressed("p1_down") and is_on_floor():
+	if Input.is_action_pressed(player_prefix + "down") and is_on_floor():
 		platformer_hitbox.shape.size.y = 12.5
 		slide_duration = 0
 		state = State.SLIDE
 func slide(delta: float) -> void:
 	apply_gravity(delta)
 	
-	if is_on_floor() and Input.is_action_just_pressed("p1_jump"):
+	if is_on_floor() and Input.is_action_just_pressed(player_prefix + "jump"):
 		velocity.y = -jump_impulse
 		platformer_hitbox.shape.size.y = 25
 		velocity += Vector2(15 * axis, -20)
 		state = State.NORMAL
 		return
-	if Input.is_action_just_released("p1_down"):
+	if Input.is_action_just_released(player_prefix + "down"):
 		platformer_hitbox.shape.size.y = 25
 		state = State.NORMAL
 		return
@@ -82,7 +83,7 @@ func dash(delta:float):
 	velocity.x = 560 * dash_direction
 	dash_duration -= delta
 	boost_window -= delta
-	if is_on_floor() and boost_window >= 0 and Input.is_action_just_pressed("p1_jump"):
+	if is_on_floor() and boost_window >= 0 and Input.is_action_just_pressed(player_prefix + "jump"):
 		velocity += Vector2(300*axis, -450)
 		state = State.NORMAL
 	if dash_duration <= 0:
@@ -90,21 +91,21 @@ func dash(delta:float):
 
 func locked():
 	velocity = Vector2.ZERO
-	if Input.is_action_just_pressed("p1_dash"):
+	if Input.is_action_just_pressed(player_prefix + "dash"):
 		state = State.DASH
 		dash_direction = last_axis
 		dash_duration = 0.3
 		boost_window = 0.2
 		velocity.y = 0
 		return
-	if Input.is_action_just_pressed("p1_jump"):
+	if Input.is_action_just_pressed(player_prefix + "jump"):
 		velocity.y -= jump_impulse
 		state = State.NORMAL
 	
 func handle_jump() -> void:
-	if is_on_floor() and Input.is_action_just_pressed("p1_jump"):
+	if is_on_floor() and Input.is_action_just_pressed(player_prefix + "jump"):
 		velocity.y = -jump_impulse
-	if Input.is_action_just_released("p1_jump") and velocity.y < 0.0:
+	if Input.is_action_just_released(player_prefix + "jump") and velocity.y < 0.0:
 		velocity.y *= jump_release_multiplier
 func apply_gravity(delta: float) -> void:
 	if not is_on_floor():

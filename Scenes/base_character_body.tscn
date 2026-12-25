@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c7413h2o6kfm6" path="res://Placeholders/ErrorTexture.png" id="2_b6077"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+resource_local_to_scene = true
 size = Vector2(14, 25)
 
 [node name="BaseCharacterBody" type="CharacterBody2D" unique_id=95415616]

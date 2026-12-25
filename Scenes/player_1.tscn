@@ -10,6 +10,7 @@ size = Vector2(41, 16.5)
 [node name="Player1" type="Node2D" unique_id=1986132534]
 
 [node name="BaseCharacterBody" parent="." unique_id=95415616 instance=ExtResource("1_2mvbs")]
+player_prefix = "p1_"
 
 [node name="Camera2D" type="Camera2D" parent="BaseCharacterBody" unique_id=1390312285]
 

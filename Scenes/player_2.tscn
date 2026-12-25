@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dmagqtw81aauu"]
+
+[ext_resource type="PackedScene" uid="uid://dsk2cl6xgtk0a" path="res://Scenes/player_1.tscn" id="1_mkara"]
+
+[node name="Player2" unique_id=1986132534 instance=ExtResource("1_mkara")]
+
+[node name="BaseCharacterBody" parent="." index="0" unique_id=95415616]
+player_prefix = "p2_"
