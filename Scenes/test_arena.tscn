@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://ot8kdphg18m5" path="res://Scenes/enemy_health_component.tscn" id="6_dhtwe"]
 [ext_resource type="Script" uid="uid://buqetm1pu8ycj" path="res://Placeholders/label2.gd" id="7_1fft5"]
 [ext_resource type="PackedScene" uid="uid://dmagqtw81aauu" path="res://Scenes/player_2.tscn" id="8_dhtwe"]
+[ext_resource type="Script" uid="uid://bewheggq8qvpl" path="res://Script/game_camera.gd" id="9_1fft5"]
+[ext_resource type="Script" uid="uid://d3dnjhkv8xsk6" path="res://Placeholders/crest_agent.gd" id="10_hq5rx"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_34on7"]
 
@@ -65,3 +67,9 @@ script = ExtResource("7_1fft5")
 
 [node name="Player2" parent="." unique_id=536276774 instance=ExtResource("8_dhtwe")]
 position = Vector2(-43, -4)
+
+[node name="GameCamera" type="Camera2D" parent="." unique_id=157634923]
+script = ExtResource("9_1fft5")
+
+[node name="CrestAgent" type="Node2D" parent="." unique_id=928909240]
+script = ExtResource("10_hq5rx")

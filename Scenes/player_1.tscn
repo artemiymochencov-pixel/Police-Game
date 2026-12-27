@@ -12,8 +12,6 @@ size = Vector2(41, 16.5)
 [node name="BaseCharacterBody" parent="." unique_id=95415616 instance=ExtResource("1_2mvbs")]
 player_prefix = "p1_"
 
-[node name="Camera2D" type="Camera2D" parent="BaseCharacterBody" unique_id=1390312285]
-
 [node name="Label2" type="Label" parent="BaseCharacterBody" unique_id=423372139]
 offset_left = -18.0
 offset_top = -59.0
@@ -32,5 +30,7 @@ script = ExtResource("3_p0e4v")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BaseCharacterBody/MeleeContainer/MeleeAttack" unique_id=173246511]
 position = Vector2(-28, -15)
 shape = SubResource("RectangleShape2D_tmdyv")
+
+[node name="CrestPartDock" type="Node2D" parent="." unique_id=1083930090]
 
 [connection signal="body_entered" from="BaseCharacterBody/MeleeContainer/MeleeAttack" to="BaseCharacterBody/MeleeContainer/MeleeAttack" method="_on_body_entered"]

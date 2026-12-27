@@ -22,6 +22,8 @@ var accel:float = 600
 var is_dashing:bool = false
 var boost_window:float
 var dash_direction:int
+var stamina:float = 3
+var max_stamina:int = 3
 #Slide/crouch
 @onready var platformer_hitbox = $CollisionShape2D
 var slide_duration:float = 0
@@ -29,6 +31,10 @@ var is_sliding:bool = false
 #Attack
 @onready var Melee = $MeleeContainer
 #endregion
+
+func _ready() -> void:
+	add_to_group("players")
+	
 func _physics_process(delta: float) -> void:
 	axis = Input.get_axis( player_prefix + "left", player_prefix + "right")
 	if axis != 0:
@@ -38,19 +44,21 @@ func _physics_process(delta: float) -> void:
 		State.NORMAL: normal(delta)
 		State.SLIDE: slide(delta)
 		State.DASH: dash(delta)
-		State.LOCKED: locked()
+		State.LOCKED: locked(delta)
 	move_and_slide()
 
 func normal(delta:float):
+	regenerate_stamina(delta)
 	handle_jump()
 	apply_gravity(delta)
 	apply_horizontal(delta)
 	
-	if Input.is_action_just_pressed(player_prefix + "dash"):
+	if Input.is_action_just_pressed(player_prefix + "dash") and stamina >= 1:
 		dash_direction = last_axis
 		dash_duration = 0.3
 		boost_window = 0.2
 		velocity.y = 0
+		stamina -= 1.0
 		state = State.DASH
 	if Input.is_action_pressed(player_prefix + "down") and is_on_floor():
 		platformer_hitbox.shape.size.y = 12.5
@@ -83,13 +91,15 @@ func dash(delta:float):
 	velocity.x = 560 * dash_direction
 	dash_duration -= delta
 	boost_window -= delta
-	if is_on_floor() and boost_window >= 0 and Input.is_action_just_pressed(player_prefix + "jump"):
+	if is_on_floor() and boost_window >= 0 and Input.is_action_just_pressed(player_prefix + "jump") and stamina >= 1:
 		velocity += Vector2(300*axis, -450)
+		stamina -= 1.0
 		state = State.NORMAL
 	if dash_duration <= 0:
 		state = State.NORMAL
 
-func locked():
+func locked(delta:float):
+	regenerate_stamina(delta)
 	velocity = Vector2.ZERO
 	if Input.is_action_just_pressed(player_prefix + "dash"):
 		state = State.DASH
@@ -121,3 +131,12 @@ func apply_horizontal(delta:float):
 		velocity.x = move_toward(velocity.x, max_speed*axis, accel*delta)
 	elif abs(velocity.x) > max_speed:
 		velocity.x = move_toward(velocity.x, max_speed*axis, deccel*delta)
+
+func grab_ring(point: Vector2) -> void:
+	platformer_hitbox.shape.size.y = 25  
+	velocity = Vector2.ZERO
+	global_position = point
+	state = State.LOCKED
+func regenerate_stamina(delta:float):
+	if stamina < max_stamina:
+		stamina += delta * 1.25
