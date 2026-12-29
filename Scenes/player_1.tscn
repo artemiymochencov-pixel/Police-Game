@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dsk2cl6xgtk0a"]
 
 [ext_resource type="PackedScene" uid="uid://buvweb6od5ywl" path="res://Scenes/base_character_body.tscn" id="1_2mvbs"]
+[ext_resource type="Script" uid="uid://bm6eb04lni4oq" path="res://Script/player_1.gd" id="1_c4k0l"]
 [ext_resource type="Script" uid="uid://bcgw58mieyv7q" path="res://Placeholders/label.gd" id="2_tmdyv"]
 [ext_resource type="Script" uid="uid://w3gx61nmbksm" path="res://Script/melee_attack.gd" id="3_p0e4v"]
 
@@ -8,8 +9,10 @@
 size = Vector2(41, 16.5)
 
 [node name="Player1" type="Node2D" unique_id=1986132534]
+script = ExtResource("1_c4k0l")
 
 [node name="BaseCharacterBody" parent="." unique_id=95415616 instance=ExtResource("1_2mvbs")]
+unique_name_in_owner = true
 player_prefix = "p1_"
 
 [node name="Label2" type="Label" parent="BaseCharacterBody" unique_id=423372139]
@@ -31,6 +34,7 @@ script = ExtResource("3_p0e4v")
 position = Vector2(-28, -15)
 shape = SubResource("RectangleShape2D_tmdyv")
 
-[node name="CrestPartDock" type="Node2D" parent="." unique_id=1083930090]
+[node name="CrestPartDock" type="Node2D" parent="BaseCharacterBody" unique_id=1083930090]
+unique_name_in_owner = true
 
 [connection signal="body_entered" from="BaseCharacterBody/MeleeContainer/MeleeAttack" to="BaseCharacterBody/MeleeContainer/MeleeAttack" method="_on_body_entered"]

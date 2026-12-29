@@ -18,6 +18,7 @@
 [node name="TestArena" type="Node2D" unique_id=1019272109]
 
 [node name="Player1" parent="." unique_id=1986132534 instance=ExtResource("2_mjg4v")]
+unique_name_in_owner = true
 position = Vector2(-154, -9)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=630144441]
@@ -66,10 +67,14 @@ offset_bottom = -10.0
 script = ExtResource("7_1fft5")
 
 [node name="Player2" parent="." unique_id=536276774 instance=ExtResource("8_dhtwe")]
+unique_name_in_owner = true
 position = Vector2(-43, -4)
+script = null
 
 [node name="GameCamera" type="Camera2D" parent="." unique_id=157634923]
 script = ExtResource("9_1fft5")
 
 [node name="CrestAgent" type="Node2D" parent="." unique_id=928909240]
 script = ExtResource("10_hq5rx")
+
+[editable path="Player1"]
