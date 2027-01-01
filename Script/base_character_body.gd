@@ -108,6 +108,7 @@ func locked(delta:float):
 	if Input.is_action_just_pressed(player_prefix + "jump"):
 		velocity.y -= jump_impulse
 		state = State.NORMAL
+
 	
 func handle_jump() -> void:
 	if is_on_floor() and Input.is_action_just_pressed(player_prefix + "jump"):

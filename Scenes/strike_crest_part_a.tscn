@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bvay3sbprnf1i" path="res://Script/strike_crest_part_a.gd" id="1_xiilp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8vcw2"]
-radius = 35.014282
+radius = 157.0796
 
 [node name="StrikeCrestPartA" type="Node2D" unique_id=741959808]
 script = ExtResource("1_xiilp")
