@@ -1,13 +1,12 @@
 [gd_scene format=3 uid="uid://bvxpd6y1dbulu"]
 
+[ext_resource type="PackedScene" uid="uid://e5i0kr5ug32d" path="res://Scenes/player.tscn" id="1_1fft5"]
 [ext_resource type="Texture2D" uid="uid://bhdbmxb4278q4" path="res://icon.svg" id="2_34on7"]
-[ext_resource type="PackedScene" uid="uid://dsk2cl6xgtk0a" path="res://Scenes/player_1.tscn" id="2_mjg4v"]
 [ext_resource type="PackedScene" uid="uid://hjfucttdwar6" path="res://Scenes/platformig_ring.tscn" id="3_mjg4v"]
 [ext_resource type="PackedScene" uid="uid://cptvykqphenkw" path="res://Scenes/jump_pad.tscn" id="4_y11aj"]
 [ext_resource type="Script" uid="uid://c8ysc7e87o81e" path="res://Placeholders/static_body_2d_2.gd" id="5_qimqw"]
 [ext_resource type="PackedScene" uid="uid://ot8kdphg18m5" path="res://Scenes/enemy_health_component.tscn" id="6_dhtwe"]
 [ext_resource type="Script" uid="uid://buqetm1pu8ycj" path="res://Placeholders/label2.gd" id="7_1fft5"]
-[ext_resource type="PackedScene" uid="uid://dmagqtw81aauu" path="res://Scenes/player_2.tscn" id="8_dhtwe"]
 [ext_resource type="Script" uid="uid://bewheggq8qvpl" path="res://Script/game_camera.gd" id="9_1fft5"]
 [ext_resource type="Script" uid="uid://d3dnjhkv8xsk6" path="res://Placeholders/crest_agent.gd" id="10_hq5rx"]
 
@@ -17,9 +16,8 @@
 
 [node name="TestArena" type="Node2D" unique_id=1019272109]
 
-[node name="Player1" parent="." unique_id=1986132534 instance=ExtResource("2_mjg4v")]
+[node name="Player1" parent="." unique_id=95415616 instance=ExtResource("1_1fft5")]
 unique_name_in_owner = true
-position = Vector2(-154, -9)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=630144441]
 position = Vector2(14, -18)
@@ -66,12 +64,12 @@ offset_right = 26.0
 offset_bottom = -10.0
 script = ExtResource("7_1fft5")
 
-[node name="Player2" parent="." unique_id=536276774 instance=ExtResource("8_dhtwe")]
-unique_name_in_owner = true
-position = Vector2(-43, -4)
-
 [node name="GameCamera" type="Camera2D" parent="." unique_id=157634923]
 script = ExtResource("9_1fft5")
 
 [node name="CrestAgent" type="Node2D" parent="." unique_id=928909240]
 script = ExtResource("10_hq5rx")
+
+[node name="Player2" parent="." unique_id=870061021 instance=ExtResource("1_1fft5")]
+unique_name_in_owner = true
+player_prefix = "p2_"

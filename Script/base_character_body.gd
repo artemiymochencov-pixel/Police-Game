@@ -13,9 +13,7 @@ var jump_release_multiplier: float = 0.4
 var gravity: float = 1400.0
 #Walk 
 var axis:float
-var start_speed:float = 100
 var max_speed:float = 300
-var target_speed:float
 var deccel:float = 100
 var accel:float = 600
 #Dash
@@ -27,7 +25,6 @@ var max_stamina:int = 3
 #Slide/crouch
 @onready var platformer_hitbox = $CollisionShape2D
 var slide_duration:float = 0
-var is_sliding:bool = false
 #Attack
 @onready var Melee = $MeleeContainer
 #endregion

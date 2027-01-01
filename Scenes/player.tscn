@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://e5i0kr5ug32d"]
+
+[ext_resource type="Script" uid="uid://csy6opejswnk" path="res://Script/base_character_body.gd" id="1_vgqql"]
+[ext_resource type="Texture2D" uid="uid://c7413h2o6kfm6" path="res://Placeholders/ErrorTexture.png" id="2_fkybt"]
+[ext_resource type="Script" uid="uid://bcgw58mieyv7q" path="res://Placeholders/label.gd" id="3_x3wgy"]
+[ext_resource type="Script" uid="uid://w3gx61nmbksm" path="res://Script/melee_attack.gd" id="4_3smsa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+resource_local_to_scene = true
+size = Vector2(14, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tmdyv"]
+size = Vector2(41, 16.5)
+
+[node name="BaseCharacterBody" type="CharacterBody2D" unique_id=95415616]
+collision_layer = 2
+script = ExtResource("1_vgqql")
+player_prefix = "p1_"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=743881177]
+position = Vector2(0, -12.5)
+shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="ErrorTexture" type="Sprite2D" parent="." unique_id=1916400590]
+position = Vector2(0, -14)
+texture = ExtResource("2_fkybt")
+
+[node name="Label2" type="Label" parent="." unique_id=423372139]
+offset_left = -18.0
+offset_top = -59.0
+offset_right = 22.0
+offset_bottom = -36.0
+script = ExtResource("3_x3wgy")
+
+[node name="MeleeContainer" type="Node2D" parent="." unique_id=727942877]
+
+[node name="MeleeAttack" type="Area2D" parent="MeleeContainer" unique_id=1530987732]
+collision_layer = 0
+collision_mask = 12
+monitoring = false
+script = ExtResource("4_3smsa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeContainer/MeleeAttack" unique_id=173246511]
+position = Vector2(-28, -15)
+shape = SubResource("RectangleShape2D_tmdyv")
+
+[node name="CrestPartDock" type="Node2D" parent="." unique_id=1083930090]
+unique_name_in_owner = true
+
+[connection signal="body_entered" from="MeleeContainer/MeleeAttack" to="MeleeContainer/MeleeAttack" method="_on_body_entered"]

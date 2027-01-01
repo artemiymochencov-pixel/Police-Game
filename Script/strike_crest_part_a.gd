@@ -4,7 +4,12 @@ extends Node2D
 var self_body
 enum State {IDLE, SEARCHING, THROWING}
 var state:State
+var player:Player
+var target:Player
 
+func _ready() -> void:
+	player = get_parent().get_parent()
+	
 func _physics_process(_delta: float) -> void:
 	match state:
 		State.IDLE: idle()
@@ -15,10 +20,13 @@ func idle():
 		state = State.SEARCHING
 	
 func searching():
-	pass
-	
+	if len(player_searcher.get_overlapping_bodies()) != 1:
+		for c in player_searcher.get_overlapping_bodies():
+			if c.player.prefix == "p2_":
+				target = c
+				state = State.THROWING
 func throwing():
-	pass
+	print(target)
 	
 	
 	
