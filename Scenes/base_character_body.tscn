@@ -18,11 +18,3 @@ shape = SubResource("RectangleShape2D_bhunq")
 [node name="ErrorTexture" type="Sprite2D" parent="." unique_id=1916400590]
 position = Vector2(0, -14)
 texture = ExtResource("2_b6077")
-
-[node name="StateMachine" type="Node2D" parent="." unique_id=222294090]
-
-[node name="Label" type="Label" parent="." unique_id=587872742]
-offset_left = -19.0
-offset_top = -126.0
-offset_right = 21.0
-offset_bottom = -103.0

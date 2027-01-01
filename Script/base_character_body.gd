@@ -61,7 +61,7 @@ func normal(delta:float):
 		stamina -= 1.0
 		state = State.DASH
 	if Input.is_action_pressed(player_prefix + "down") and is_on_floor():
-		platformer_hitbox.shape.size.y = 12.5
+		set_height(12.5)
 		slide_duration = 0
 		state = State.SLIDE
 func slide(delta: float) -> void:
@@ -69,12 +69,12 @@ func slide(delta: float) -> void:
 	
 	if is_on_floor() and Input.is_action_just_pressed(player_prefix + "jump"):
 		velocity.y = -jump_impulse
-		platformer_hitbox.shape.size.y = 25
+		set_height(25)
 		velocity += Vector2(15 * axis, -20)
 		state = State.NORMAL
 		return
 	if Input.is_action_just_released(player_prefix + "down"):
-		platformer_hitbox.shape.size.y = 25
+		set_height(25)
 		state = State.NORMAL
 		return
 	slide_duration += delta
@@ -133,10 +133,13 @@ func apply_horizontal(delta:float):
 		velocity.x = move_toward(velocity.x, max_speed*axis, deccel*delta)
 
 func grab_ring(point: Vector2) -> void:
-	platformer_hitbox.shape.size.y = 25  
+	set_height(25)  
 	velocity = Vector2.ZERO
 	global_position = point
 	state = State.LOCKED
 func regenerate_stamina(delta:float):
 	if stamina < max_stamina:
 		stamina += delta * 1.25
+func set_height(h: float):
+	platformer_hitbox.shape.size.y = h
+	platformer_hitbox.position.y = - h / 2.0

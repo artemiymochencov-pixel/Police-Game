@@ -69,12 +69,9 @@ script = ExtResource("7_1fft5")
 [node name="Player2" parent="." unique_id=536276774 instance=ExtResource("8_dhtwe")]
 unique_name_in_owner = true
 position = Vector2(-43, -4)
-script = null
 
 [node name="GameCamera" type="Camera2D" parent="." unique_id=157634923]
 script = ExtResource("9_1fft5")
 
 [node name="CrestAgent" type="Node2D" parent="." unique_id=928909240]
 script = ExtResource("10_hq5rx")
-
-[editable path="Player1"]
